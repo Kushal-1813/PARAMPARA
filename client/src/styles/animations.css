@@ -1,0 +1,495 @@
+/* ==========================================================
+   PARAMPARA — Brand Logo, Animations & Tactile Hovers
+   Grounded, snappy human-crafted motion (no gimmicks or glow spam)
+   ========================================================== */
+
+/* ========================
+   Parampara Wordmark Logo (Baloo 2 + droplet SVG)
+   Precision-aligned over lowercase "m" x-height
+   ======================== */
+.brand-logo-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--logo-navy);
+  padding: 0.16em 0 0;
+  margin-bottom: -0.12em;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+
+.brand-logo-part {
+  display: inline-block;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.brand-logo-m {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  color: var(--logo-blue);
+  transition: color 180ms ease, transform 220ms var(--ease-out);
+}
+
+.brand-logo-drop {
+  position: absolute;
+  left: 50%;
+  bottom: 0.76em;
+  width: 0.3em;
+  height: 0.4em;
+  margin-left: -0.15em;
+  display: block;
+  fill: var(--logo-sky);
+  pointer-events: none;
+  transform-origin: center bottom;
+  animation: dropFloat 3.6s ease-in-out infinite;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 180ms ease;
+}
+
+.brand-logo--light {
+  color: #f1f6fc;
+}
+
+.brand-logo--light .brand-logo-m {
+  color: #60a5fa;
+}
+
+.brand-logo--light .brand-logo-drop {
+  fill: #3c9be8;
+}
+
+:root[data-theme='dark'] .brand-logo:not(.brand-logo--light) {
+  color: #f1f6fc;
+}
+
+:root[data-theme='dark'] .brand-logo:not(.brand-logo--light) .brand-logo-m {
+  color: #60a5fa;
+}
+
+.brand-logo-sub {
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.brand-logo-wrap--light .brand-logo-sub {
+  color: var(--text-sidebar-muted);
+}
+
+/* Hover interaction on logo */
+.brand-logo:hover .brand-logo-drop {
+  animation: none;
+  transform: translateY(-0.1em) scale(1.12);
+  fill: #2185e6;
+}
+
+.brand-logo--light:hover .brand-logo-drop {
+  fill: #7dd3fc;
+}
+
+.brand-logo:hover .brand-logo-m {
+  transform: translateY(-0.02em);
+}
+
+@keyframes dropFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.045em);
+  }
+}
+
+/* ========================
+   Core Entrance Keyframes
+   ======================== */
+@keyframes pageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-content > * {
+  animation: pageSlideIn 260ms var(--ease-out) both;
+}
+
+.page-content > *:nth-child(2) {
+  animation-delay: 35ms;
+}
+.page-content > *:nth-child(3) {
+  animation-delay: 70ms;
+}
+.page-content > *:nth-child(4) {
+  animation-delay: 105ms;
+}
+
+.project-grid > *,
+.weekly-card-grid > *,
+.paper-grid > *,
+.grid-4 > *,
+.grid-3 > * {
+  animation: cardEnter 300ms var(--ease-out) both;
+}
+
+.project-grid > *:nth-child(2), .weekly-card-grid > *:nth-child(2), .grid-4 > *:nth-child(2) { animation-delay: 40ms; }
+.project-grid > *:nth-child(3), .weekly-card-grid > *:nth-child(3), .grid-4 > *:nth-child(3) { animation-delay: 80ms; }
+.project-grid > *:nth-child(4), .weekly-card-grid > *:nth-child(4), .grid-4 > *:nth-child(4) { animation-delay: 120ms; }
+.project-grid > *:nth-child(5), .weekly-card-grid > *:nth-child(5) { animation-delay: 160ms; }
+.project-grid > *:nth-child(6), .weekly-card-grid > *:nth-child(6) { animation-delay: 200ms; }
+
+/* ========================
+   Progress Bars (crisp, solid, no glossy shimmer)
+   ======================== */
+.progress-fill {
+  transition: width 480ms var(--ease-out);
+}
+
+/* ========================
+   Tactile Buttons & Links
+   ======================== */
+.btn {
+  transition: transform 130ms var(--ease-out), box-shadow 160ms var(--ease-out),
+    background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+  box-shadow: 0 1px 2px rgba(11, 31, 56, 0.12);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  box-shadow: 0 4px 10px rgba(30, 111, 217, 0.22);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+
+.inline-link {
+  position: relative;
+  color: var(--brand-primary);
+  font-weight: 500;
+  transition: color 140ms ease;
+}
+
+.inline-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-out);
+}
+
+.inline-link:hover {
+  text-decoration: none;
+  color: var(--brand-primary-hover);
+}
+
+.inline-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ========================
+   Grounded Card & Row Hovers
+   ======================== */
+.stat-card {
+  transition: transform 170ms var(--ease-out), box-shadow 180ms var(--ease-out),
+    border-color 160ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card {
+  transition: transform 180ms var(--ease-out), box-shadow 200ms var(--ease-out),
+    border-color 160ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.detail-section,
+.detail-hero {
+  transition: border-color 160ms ease, box-shadow 180ms var(--ease-out);
+}
+
+.detail-section:hover {
+  border-color: var(--border-strong);
+}
+
+.roadmap-item,
+.upgrade-item,
+.paper-card,
+.holder-tile,
+.section-preview,
+.week-task-item,
+.ai-suggestion-item {
+  transition: transform 150ms var(--ease-out), border-color 150ms ease,
+    background 150ms ease, box-shadow 160ms ease;
+}
+
+a.section-preview:hover,
+.roadmap-item:hover,
+.upgrade-item:hover,
+.paper-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.week-task-item:hover,
+.ai-suggestion-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Table row hover */
+.table tbody tr {
+  transition: background 120ms ease;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+/* Sidebar icon hover motion */
+.nav-link svg {
+  transition: transform 160ms var(--ease-out), color 140ms ease;
+}
+
+.nav-link:hover svg {
+  transform: translateX(1px) scale(1.06);
+  color: #ffffff;
+}
+
+.nav-link.active svg {
+  color: var(--logo-sky);
+}
+
+/* Badge crisp hover */
+.badge {
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+/* Form focus */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.14);
+}
+
+/* Modal */
+.modal-backdrop {
+  backdrop-filter: blur(3px);
+  animation: backdropFade 150ms ease both;
+}
+
+.modal-card {
+  animation: modalEnter 200ms var(--ease-out) both;
+}
+
+.auth-card {
+  animation: cardEnter 320ms var(--ease-out) both;
+}
+
+/* Role option tactile hover */
+.role-option {
+  transition: transform 130ms var(--ease-out), border-color 140ms ease,
+    background 140ms ease, color 140ms ease;
+}
+
+.role-option:hover {
+  transform: translateY(-1px);
+}
+
+/* ========================
+   Zero-library [data-reveal] helper support
+   ======================== */
+:root[data-anim-ready] [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+:root[data-anim-ready] [data-reveal][data-shown] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================
+   Ripple Button & Sliding Tabs
+   ======================== */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: rippleExpand 520ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.sliding-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  align-self: flex-start;
+}
+
+.sliding-tab-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.sliding-tab-btn:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.sliding-tab-btn.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sliding-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary);
+  box-shadow: 0 1px 3px rgba(11, 31, 56, 0.14);
+  z-index: 0;
+}
+
+.sliding-tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  :root[data-anim-ready] [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

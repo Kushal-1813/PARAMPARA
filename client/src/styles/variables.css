@@ -1,0 +1,256 @@
+/* ==========================================================
+   PARAMPARA — Brand-Aligned Design Tokens
+   1. Deep Navy / Slate  (#0B1F38 / #0F172A) — Structure & Text
+   2. Parampara Blue     (#1E6FD9 / #3C9BE8) — Logo & Primary Actions
+   3. Crimson Red        (#DC2626 / #EF4444) — Delete / Error / Risk
+   ========================================================== */
+:root {
+  color-scheme: light;
+
+  /* Warm, paper-crisp neutral surfaces */
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f8;
+  --bg-hover: #e5eaf1;
+  --bg-sidebar: #0b1f38;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+  --bg-sidebar-active: rgba(60, 155, 232, 0.16);
+
+  /* Parampara Logo Blues */
+  --logo-navy: #0b3c78;
+  --logo-blue: #1e6fd9;
+  --logo-sky: #3c9be8;
+
+  /* Primary Action (Cobalt Blue matching Logo) */
+  --brand-primary: #1e6fd9;
+  --brand-primary-hover: #1558b0;
+  --brand-primary-soft: #eff6ff;
+  --brand-secondary: #0b3c78;
+  --brand-secondary-soft: #f1f5f9;
+
+  /* Positive / Completed mapped to Brand Blue */
+  --success: #1e6fd9;
+  --success-hover: #1558b0;
+  --success-soft: #eff6ff;
+  --success-border: #bfdbfe;
+
+  /* Destructive / Errors */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  /* Semantic tokens mapped into 3-color system */
+  --warning: #dc2626;
+  --warning-soft: #fef2f2;
+  --warning-border: #fecaca;
+  --info: #1e6fd9;
+  --info-soft: #eff6ff;
+  --info-border: #bfdbfe;
+
+  /* Ink */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+  --text-sidebar: #cbd5e1;
+  --text-sidebar-muted: #8ea3be;
+
+  /* Hairline Borders */
+  --border-default: #e4e8ef;
+  --border-strong: #cdd5e0;
+  --border-sidebar: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: 'Baloo 2', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Sizing */
+  --sidebar-width: 248px;
+  --topbar-height: 58px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+
+  /* Grounded, subtle paper shadows (no neon glow) */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 56, 0.04);
+  --shadow-sm: 0 2px 6px rgba(11, 31, 56, 0.06), 0 1px 2px rgba(11, 31, 56, 0.03);
+  --shadow-md: 0 10px 24px rgba(11, 31, 56, 0.08), 0 2px 6px rgba(11, 31, 56, 0.04);
+  --shadow-lg: 0 20px 44px rgba(11, 31, 56, 0.14);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================
+   Dark Mode Theme
+   ======================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0c121b;
+  --bg-surface: #121b28;
+  --bg-subtle: #1a2535;
+  --bg-hover: #233146;
+  --bg-sidebar: #080f1a;
+  --bg-sidebar-active: rgba(60, 155, 232, 0.18);
+
+  --brand-primary: #3b82f6;
+  --brand-primary-hover: #60a5fa;
+  --brand-primary-soft: rgba(59, 130, 246, 0.14);
+  --brand-secondary: #93c5fd;
+  --brand-secondary-soft: #1a2535;
+
+  --success: #3b82f6;
+  --success-hover: #2563eb;
+  --success-soft: rgba(59, 130, 246, 0.14);
+  --success-border: rgba(96, 165, 250, 0.34);
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.32);
+
+  --warning: #ef4444;
+  --warning-soft: rgba(239, 68, 68, 0.14);
+  --warning-border: rgba(239, 68, 68, 0.32);
+  --info: #60a5fa;
+  --info-soft: rgba(59, 130, 246, 0.14);
+  --info-border: rgba(96, 165, 250, 0.34);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-default: #1f2d40;
+  --border-strong: #31435c;
+  --border-sidebar: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme='dark'] body {
+  background-color: var(--bg-canvas);
+}
+
+:root[data-theme='dark'] .topbar {
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-default);
+}
+
+:root[data-theme='dark'] .contact-card {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+
+:root[data-theme='dark'] .alert-danger,
+:root[data-theme='dark'] .alert-warning {
+  color: #fca5a5;
+}
+:root[data-theme='dark'] .alert-success,
+:root[data-theme='dark'] .alert-info {
+  color: #bfdbfe;
+}
+
+:root[data-theme='dark'] .mono-block {
+  background: #070d16;
+  border: 1px solid var(--border-default);
+}
+
+:root[data-theme='dark'] .auth-brand-panel {
+  background: #0e1622;
+  border-right-color: var(--border-default);
+}
+
+:root[data-theme='dark'] .auth-preview-card {
+  background: #121b28;
+  border-color: var(--border-strong);
+}
+
+/* Theme Mode Selector Cards */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.theme-option {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  transition: transform 150ms var(--ease-out), border-color 160ms ease,
+    background 160ms ease, box-shadow 160ms ease;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.theme-option.active {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.theme-preview {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.theme-preview.light {
+  background: #f7f8fa;
+  border-color: #cdd5e0;
+}
+.theme-preview.light span {
+  background: #1e6fd9;
+}
+.theme-preview.dark {
+  background: #0c121b;
+  border-color: #31435c;
+}
+.theme-preview.dark span {
+  background: #3b82f6;
+}
+.theme-preview span {
+  display: inline-block;
+  height: 10px;
+  border-radius: 999px;
+}
+.theme-preview span:first-child {
+  width: 28px;
+}
+.theme-preview span:last-child {
+  width: 55%;
+  opacity: 0.35;
+}
+
+@media (max-width: 640px) {
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+}
