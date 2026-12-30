@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Parampara
 
 > **Project continuity — From Developer to Developer, Without Losing Knowledge.**
@@ -208,3 +209,7 @@ npm --prefix client run build
    - *How Code0 helped*: *[Describe how Code0 assisted during your session]*
    - *Independently verified*: Verified live registration/onboarding persistence, 33/33 backend tests, and production `vite build`.
    - *Outcome*: Clean, responsive, human-crafted UI aligned to the Parampara brand logo.
+=======
+# PARAMPARA
+AI-Powered Project Handover and Knowledge Continuity Platform
+>>>>>>> 53a03ae996209c94f334b0757759acf1087d0a18
