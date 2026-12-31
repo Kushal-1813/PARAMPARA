@@ -32,6 +32,8 @@ Parampara brings all of this together in one structured, MongoDB-backed workspac
 - **Dashboard (`My Projects`)**:
   - Shows assigned project count, average completion percentage, and individual progress bars.
   - Includes an **iOS-style `Select` mode** for Administrators with circular checkboxes and a fixed floating **Delete** overlay bar at the bottom of the screen (with confirmation dialog).
+    <img width="1917" height="875" alt="image" src="https://github.com/user-attachments/assets/018ec27e-32ab-43de-8af1-906387cf5628" />
+
 - **Project Repository**:
   - Multi-domain projects categorized cleanly as **Electronics and Communication**, **Computer Science**, and **Mechanical**.
   - Animated metadata strip displaying **Department**, **Status**, and **Started** date.
